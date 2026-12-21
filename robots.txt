@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://augustinmarso.github.io/bec-et-fete/sitemap.xml

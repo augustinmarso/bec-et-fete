@@ -76,6 +76,10 @@ dt { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; pa
 .questions summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; text-transform: lowercase; }
 .questions p { margin-top: 0.6rem; }
 
+.prix { margin-top: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+.prix strong { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; margin-right: 0.4rem; }
+.mot { font-size: 1.25rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; max-width: 34em; }
+
 /* ouverture */
 .ouverture { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 2rem; padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: var(--pas); }
 .ouverture .accroche { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; margin: 1.5rem 0 1.25rem; text-wrap: balance; }
