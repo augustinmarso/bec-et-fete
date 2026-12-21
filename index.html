@@ -11,12 +11,13 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/scoutie-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
 <header class="large tete">
   <a class="nom" href="./">Fables à jouer</a>
+  <i aria-hidden="true"></i>
   <nav aria-label="Dans la page">
     <a href="#jeux">Les jeux</a>
     <a href="#ecoles">Écoles</a>
@@ -32,23 +33,37 @@
       <a class="bouton" href="mailto:marsollier.augustin@gmail.com?subject=Kit%20Fables%20%3A%20pr%C3%A9venez-moi%20de%20l%27ouverture%20des%20ventes">Me prévenir de l'ouverture des ventes</a>
       <p class="note">Fabriqué à la commande. Prix et délai annoncés à l'ouverture.</p>
     </div>
-    <figure>
-      <img src="img/03.webp" width="2000" height="1333" alt="Le lièvre et la tortue en bois gravé, chacun relié par une ficelle à son bâton : rouge pour le lièvre, verte pour la tortue.">
+    <figure class="lievre">
+      <img class="socle" src="img/lievre-socle.webp" width="1092" height="1530" alt="">
+      <img class="saut" src="img/lievre.webp" width="1092" height="1530" alt="Le lièvre du kit, en contreplaqué gravé au laser d'après un dessin de Benjamin Rabier, posé sur son socle.">
     </figure>
   </section>
 
   <div>
 
     <section class="large partie">
+      <p class="courant" aria-hidden="true"><span>Fables à jouer</span><i></i><span>La boîte</span></p>
+      <h2>La boîte du kit</h2>
+      <figure class="boite">
+        <img src="img/boite.webp" width="2200" height="1500" loading="lazy" alt="La boîte rouge et or du kit, posée à plat. Son couvercle reprend la couverture des Fables illustrées par Benjamin Rabier en 1906, avec le lièvre et la tortue en bois dans le décor. À côté, les quatre livrets et les deux personnages en bois.">
+        <figcaption>Le couvercle reprend la couverture des Fables illustrées par Benjamin Rabier, parue en 1906. Dans le décor du Lièvre et de la Tortue, les deux personnages sont ceux du kit, en bois. À droite, les quatre livrets.</figcaption>
+      </figure>
+      <p class="folio" aria-hidden="true">2</p>
+    </section>
+
+    <section class="large partie">
+      <p class="courant" aria-hidden="true"><span>Fables à jouer</span><i></i><span>La séance</span></p>
       <h2>Une séance en trois temps</h2>
       <ol class="temps">
         <li><strong>On joue</strong>La classe découvre le jeu sans connaître la fable. On rejoue, on cherche pourquoi l'un gagne et l'autre perd.</li>
         <li><strong>On lit la fable</strong>Le texte de La Fontaine est dans le dépliant. Les élèves y retrouvent ce qu'ils viennent de vivre.</li>
         <li><strong>On dit la morale</strong>Chacun la formule avec ses mots, avant de lire celle de La Fontaine.</li>
       </ol>
+      <p class="folio" aria-hidden="true">3</p>
     </section>
 
     <section class="large partie" id="jeux">
+      <p class="courant" aria-hidden="true"><span>Fables à jouer</span><i></i><span>Les quatre jeux</span></p>
       <h2>Quatre fables, quatre jeux</h2>
 
       <article class="jeu">
@@ -89,9 +104,11 @@
           <p class="morale">« On hasarde de perdre en voulant trop gagner. »</p>
         </div>
       </article>
+      <p class="folio" aria-hidden="true">4</p>
     </section>
 
     <section class="large partie">
+      <p class="courant" aria-hidden="true"><span>Fables à jouer</span><i></i><span>Le contenu</span></p>
       <h2>Ce qu'il y a dans le kit</h2>
       <div class="kit">
         <ul>
@@ -106,6 +123,7 @@
           <figcaption>Le dépliant du Lièvre et de la Tortue.</figcaption>
         </figure>
       </div>
+      <p class="folio" aria-hidden="true">5</p>
     </section>
 
     <section class="partie tableau" id="ecoles">
@@ -120,6 +138,7 @@
     </section>
 
     <section class="large partie" id="commander">
+      <p class="courant" aria-hidden="true"><span>Fables à jouer</span><i></i><span>La commande</span></p>
       <h2>Commander</h2>
       <div class="commander">
         <div>
@@ -134,12 +153,13 @@
           <dt>Âge et sécurité</dt><dd>Âge conseillé et marquage de sécurité publiés avant l'ouverture des ventes.</dd>
         </dl>
       </div>
+      <p class="folio" aria-hidden="true">6</p>
     </section>
   </div>
 </main>
 
 <footer class="large pied">
-  <p>Conçu et fabriqué par <a href="https://augustinmarsollier.fr/projets/kit-fables-de-la-fontaine/">Augustin Marsollier</a>. Les images de cette page sont des rendus 3D du kit.</p>
+  <p>Conçu et fabriqué par <a href="https://augustinmarsollier.fr/projets/kit-fables-de-la-fontaine/">Augustin Marsollier</a>. Les images de cette page sont des rendus 3D du kit ; la boîte et les livrets sont un projet.</p>
   <nav aria-label="Informations">
     <a href="mentions-legales.html">Mentions légales</a>
     <a href="confidentialite.html">Confidentialité</a>

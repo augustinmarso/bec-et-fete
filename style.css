@@ -2,11 +2,12 @@
 @font-face { font-family: "Scoutie Sans"; font-style: italic; font-weight: 200 800; src: url(fonts/scoutie-italic-latin.woff2) format("woff2"); font-display: swap; }
 
 :root {
-  --fond: #e4e2de;      /* le gris clair du studio des rendus */
-  --papier: #f1f0ed;
-  --encre: #2a211b;
+  --fond: #f4edd8;      /* le papier du livre de 1906 */
+  --papier: #fbf7e9;
+  --encre: #231a14;
   --brun: #6b4426;      /* le brun de la gravure laser */
-  --tableau: #2f463c;   /* le tableau de la classe */
+  --tableau: #a31b27;   /* la toile rouge de la reliure */
+  --or: #c9a354;        /* la dorure */
   --pas: clamp(4rem, 9vw, 7.5rem);
   --marge: clamp(1.25rem, 5vw, 4rem);
   --titre: "Scoutie Sans", Verdana, sans-serif;
@@ -27,8 +28,11 @@ a { color: inherit; text-underline-offset: 0.2em; }
 a:focus-visible, .bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.6rem, 6.2vw, 5rem); letter-spacing: -0.01em; }
-h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
-h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+/* titres comme dans le livre : capitales espacees, centrees, un petit filet ondule dessous */
+h2, h3 { text-transform: uppercase; letter-spacing: 0.14em; text-align: center; }
+h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+h2::after, h3::after { content: ""; display: block; width: 3.2rem; height: 6px; margin: 0.7rem auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6'%3E%3Cpath d='M0 3q4-4 8 0t8 0' fill='none' stroke='%23231a14' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x; }
 p { margin: 0; max-width: 34em; }
 p + p { margin-top: 1em; }
 
@@ -38,6 +42,13 @@ p + p { margin-top: 1em; }
 .tete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .tete .nom { font-family: var(--titre); font-size: 1.35rem; text-decoration: none; }
 .tete nav { display: flex; gap: 1.5rem; }
+.tete .nom, .tete nav, .courant { font-style: italic; font-variant: small-caps; letter-spacing: 0.08em; }
+.tete i, .courant i { flex: 1; border-bottom: 2px dotted var(--encre); opacity: 0.55; transform: translateY(-0.3em); }
+/* titre courant en haut de chaque page, folio en bas */
+.courant { display: flex; align-items: baseline; gap: 1rem; max-width: none; margin-bottom: clamp(2rem, 5vw, 3.5rem); font-size: 1.05rem; }
+.folio { max-width: none; text-align: center; margin-top: clamp(2.5rem, 6vw, 4rem); font-size: 0.95rem; letter-spacing: 0.1em; }
+.folio::before { content: "~ "; } .folio::after { content: " ~"; }
+.partie + .partie { border-top: 1px solid rgb(35 26 20 / 0.25); }
 
 /* boutons */
 .bouton {
@@ -45,45 +56,50 @@ p + p { margin-top: 1em; }
   background: var(--tableau); color: var(--papier); font-weight: 700; text-decoration: none;
   transition: background-color 150ms;
 }
-.bouton:hover { background: #223329; }
+.bouton:hover { background: #82141e; }
 .bouton.craie { background: var(--papier); color: var(--tableau); }
 .bouton.craie:hover { background: #fff; }
 .note { font-size: 0.95rem; color: #5a4d43; margin-top: 0.9rem; }
 
 /* ouverture */
 .ouverture { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 2rem; padding-top: clamp(1rem, 4vw, 3rem); padding-bottom: var(--pas); }
-.ouverture .accroche { font-family: var(--titre); font-style: italic; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.3; color: var(--brun); margin: 1.25rem 0; }
+.ouverture .accroche { font-family: var(--titre); font-style: italic; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.3; color: var(--tableau); margin: 1.25rem 0; }
 .ouverture .bouton { margin-top: 1.75rem; }
-.ouverture figure { margin: 0 calc(-1 * var(--marge)) 0 0; }
-.ouverture img { -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); }
+.lievre { position: relative; margin: 0 auto; width: min(100%, 34rem); filter: drop-shadow(0 18px 22px rgb(42 33 27 / 0.14)); }
+.lievre .socle { position: absolute; inset: 0; }
+.lievre .saut { position: relative; transition: transform 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.lievre:hover .saut { transform: translateY(-9%); }
+@media (prefers-reduced-motion: reduce) { .lievre .saut { transition: none; } }
 
 .partie { padding-top: var(--pas); padding-bottom: var(--pas); }
 .partie > h2 { margin-bottom: 2.5rem; }
 
 /* les trois temps */
 .temps { list-style: none; counter-reset: t; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
-.temps li { counter-increment: t; border-top: 2px solid var(--brun); padding-top: 1rem; }
-.temps li::before { content: counter(t); font-family: var(--titre); font-size: 2.6rem; line-height: 1; color: var(--brun); display: block; margin-bottom: 0.5rem; }
+.temps li { counter-increment: t; border-top: 1.5px solid var(--encre); padding-top: 1rem; }
+.temps li::before { content: counter(t); font-family: var(--titre); font-size: 2.6rem; line-height: 1; color: var(--tableau); display: block; margin-bottom: 0.5rem; }
 .temps strong { display: block; font-size: 1.15rem; margin-bottom: 0.3rem; }
 
-/* les jeux */
-.jeu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+/* les jeux : comme dans le livre, le texte est un cartouche taille dans l'image */
 .jeu + .jeu { margin-top: var(--pas); }
-.jeu:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-.jeu:nth-of-type(even) .vue { order: 2; }
-.jeu img { border-radius: 4px; }
+.jeu img, .kit img { border: 1.5px solid var(--encre); }
+.jeu > div { position: relative; width: min(30rem, 88%); margin: -5.5rem 0 0 clamp(1rem, 4vw, 3rem); padding: 1.6rem 1.8rem; background: var(--fond); border: 1.5px solid var(--encre); }
+.jeu:nth-of-type(even) > div { margin-left: auto; margin-right: clamp(1rem, 4vw, 3rem); }
 .jeu h3 { margin-bottom: 1rem; }
-.morale { font-family: var(--titre); font-style: italic; font-size: 1.3rem; line-height: 1.35; color: var(--brun); margin-top: 1.25rem; }
+.morale { font-family: var(--titre); font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--tableau); margin-top: 1.1rem; }
+.boite img { margin: 0 auto; }
+.boite figcaption { max-width: 38em; margin: 1rem auto 0; text-align: center; font-size: 0.95rem; }
 figcaption { font-size: 0.85rem; color: #5a4d43; margin-top: 0.5rem; }
 
 /* le kit */
 .kit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
 .kit ul { margin: 0; padding-left: 1.1em; max-width: 34em; }
 .kit li + li { margin-top: 0.7em; }
-.kit img { border-radius: 4px; }
 
 /* le tableau : la partie pour les écoles */
-.tableau { background: var(--tableau); color: var(--papier); }
+.tableau { background: var(--tableau); color: var(--papier); border-block: 4px double var(--or); }
+.tableau h2 { text-align: left; }
+.tableau h2::after { margin-left: 0; filter: invert(1); }
 .tableau .large { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: end; }
 .tableau h2 { margin-bottom: 1.25rem; }
 .tableau .bouton { justify-self: start; }
@@ -96,18 +112,19 @@ figcaption { font-size: 0.85rem; color: #5a4d43; margin-top: 0.5rem; }
 .commander .bouton { margin-top: 1.75rem; }
 
 /* pied */
-.pied { border-top: 1px solid #c9c5bd; padding-top: 2rem; padding-bottom: 3rem; font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; }
+.pied { border-top: 1px solid rgb(35 26 20 / 0.25); padding-top: 2rem; padding-bottom: 3rem; font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; }
 .pied nav { display: flex; gap: 1.5rem; }
 
 /* pages de texte */
 .texte { padding-top: 2rem; padding-bottom: var(--pas); }
 .texte h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 2rem; }
-.texte h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
+.texte h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; text-align: left; }
+.texte h2::after { display: none; }
 .afaire { background: #f3e2a9; padding: 0 0.3em; }
 
 @media (max-width: 800px) {
-  .ouverture, .jeu, .jeu:nth-of-type(even), .kit, .tableau .large, .commander, .temps { grid-template-columns: minmax(0, 1fr); }
-  .ouverture figure { margin: 0 calc(-1 * var(--marge)); order: -1; }
-  .jeu:nth-of-type(even) .vue { order: 0; }
+  .ouverture, .kit, .tableau .large, .commander, .temps { grid-template-columns: minmax(0, 1fr); }
+  .ouverture figure { order: -1; width: min(70%, 20rem); }
+  .jeu > div, .jeu:nth-of-type(even) > div { width: auto; margin: -2rem 0.75rem 0; padding: 1.25rem; }
   .temps { gap: 1.75rem; }
 }
