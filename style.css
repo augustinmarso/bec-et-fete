@@ -61,7 +61,8 @@ dt { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; pa
 .bouton.craie:hover { background: #fff; }
 
 /* pour la vente : bouton dans le menu, reperes, rappel, barre fixe sur telephone, questions */
-.tete { align-items: center; white-space: nowrap; font-size: clamp(0.72rem, 3.2vw, 1rem); }
+.tete { align-items: center; white-space: nowrap; font-size: clamp(0.68rem, 3vw, 1rem); }
+#anniversaire figure img { max-height: 30rem; width: auto; margin: 0 auto; }
 .tete .nom { font-size: 1.05em; }
 .tete nav { flex-wrap: nowrap; align-items: center; gap: clamp(0.6rem, 2vw, 1.25rem); }
 .bouton.petit { padding: 0.45em 0.9em; }
