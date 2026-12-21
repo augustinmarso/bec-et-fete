@@ -1,7 +1,5 @@
-@font-face { font-family: "IM Fell English"; src: url(fonts/imfell-400.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "IM Fell English"; font-style: italic; src: url(fonts/imfell-400i.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/atkinson-400.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url(fonts/atkinson-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Scoutie Sans"; font-weight: 200 800; src: url(fonts/scoutie-normal-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Scoutie Sans"; font-style: italic; font-weight: 200 800; src: url(fonts/scoutie-italic-latin.woff2) format("woff2"); font-display: swap; }
 
 :root {
   --fond: #e4e2de;      /* le gris clair du studio des rendus */
@@ -9,11 +7,9 @@
   --encre: #2a211b;
   --brun: #6b4426;      /* le brun de la gravure laser */
   --tableau: #2f463c;   /* le tableau de la classe */
-  --rouge: #c9705f;     /* la ficelle du lièvre */
-  --vert: #7fa271;      /* la ficelle de la tortue */
   --pas: clamp(4rem, 9vw, 7.5rem);
   --marge: clamp(1.25rem, 5vw, 4rem);
-  --titre: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --titre: "Scoutie Sans", Verdana, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -23,7 +19,7 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--encre);
-  font: 400 1.0625rem/1.6 "Atkinson Hyperlegible", Verdana, sans-serif;
+  font: 400 1.0625rem/1.6 "Scoutie Sans", Verdana, sans-serif;
 }
 img { display: block; max-width: 100%; height: auto; }
 figure { margin: 0; }
@@ -60,19 +56,6 @@ p + p { margin-top: 1em; }
 .ouverture .bouton { margin-top: 1.75rem; }
 .ouverture figure { margin: 0 calc(-1 * var(--marge)) 0 0; }
 .ouverture img { -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); }
-
-/* la piste : les deux ficelles courent le long de la page.
-   Celle du lièvre fait 60 % de celle de la tortue, comme 1,20 m et 2 m. */
-.piste { position: relative; }
-.ficelle { position: absolute; top: 0; width: 2px; border-radius: 2px; }
-.ficelle.lievre { left: calc(var(--marge) * 0.35); height: 60%; background: var(--rouge); }
-.ficelle.tortue { left: calc(var(--marge) * 0.35 + 10px); height: 100%; background: var(--vert); }
-.ficelle::after { content: ""; position: absolute; bottom: -4px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: inherit; }
-.ficelle::before { position: absolute; bottom: -0.6em; left: 16px; white-space: nowrap; font-size: 0.8rem; color: #5a4d43; background: none; }
-.ficelle.lievre::before { content: "le lièvre, 1,20 m"; }
-.ficelle.tortue::before { content: "la tortue, 2 m"; }
-@media (max-width: 1250px) { .ficelle::before { display: none; } }
-@media (max-width: 700px) { .ficelle { display: none; } }
 
 .partie { padding-top: var(--pas); padding-bottom: var(--pas); }
 .partie > h2 { margin-bottom: 2.5rem; }
