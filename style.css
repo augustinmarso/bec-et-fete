@@ -74,6 +74,17 @@ p + p { margin-top: 1em; }
 .cadre img { border: 1.5px solid var(--encre); margin: 0 auto; max-height: 38rem; width: auto; }
 .tete nav a[aria-current] { text-decoration: none; }
 .autre p { max-width: none; text-align: center; font-style: italic; }
+/* page de commande */
+.titre-page { text-align: center; font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.chapeau { max-width: 36em; margin: 1.25rem auto 3rem; text-align: center; }
+.articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+.article { border: 1.5px solid var(--encre); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.article img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+.article dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1.25rem; }
+.article dt { font-weight: 700; } .article dd { margin: 0; }
+.article .bouton { align-self: start; margin-top: auto; }
+.attente { font-style: italic; color: #5a4d43; }
+@media (max-width: 800px) { .articles { grid-template-columns: minmax(0, 1fr); } }
 .partie { padding-top: var(--pas); padding-bottom: var(--pas); }
 .partie > h2 { margin-bottom: 2.5rem; }
 
