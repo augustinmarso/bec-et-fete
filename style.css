@@ -71,6 +71,9 @@ p + p { margin-top: 1em; }
 .lievre:hover .saut { transform: translateY(-9%); }
 @media (prefers-reduced-motion: reduce) { .lievre .saut { transition: none; } }
 
+.cadre img { border: 1.5px solid var(--encre); margin: 0 auto; max-height: 38rem; width: auto; }
+.tete nav a[aria-current] { text-decoration: none; }
+.autre p { max-width: none; text-align: center; font-style: italic; }
 .partie { padding-top: var(--pas); padding-bottom: var(--pas); }
 .partie > h2 { margin-bottom: 2.5rem; }
 
